@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Skincare - Your Daily Glow Companion">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Skincare">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#00BD9D">
+  <title>Skincare</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: #F8FFFE;
+    }
+    
+    .loading-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #F8FFFE 0%, rgba(0, 189, 157, 0.1) 50%, rgba(255, 240, 219, 0.3) 100%);
+    }
+    
+    .logo-container {
+      width: 120px;
+      height: 120px;
+      background: white;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 189, 157, 0.3);
+      margin-bottom: 24px;
+    }
+    
+    .logo {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #00BD9D 0%, #4DDBBD 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .logo svg {
+      width: 40px;
+      height: 40px;
+      fill: white;
+    }
+    
+    .app-name {
+      font-size: 28px;
+      font-weight: bold;
+      color: #00BD9D;
+      margin-bottom: 8px;
+      letter-spacing: 1.5px;
+    }
+    
+    .tagline {
+      font-size: 14px;
+      color: #636E72;
+      margin-bottom: 32px;
+    }
+    
+    .loader {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(0, 189, 157, 0.2);
+      border-top-color: #00BD9D;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loading-container" id="loading">
+    <div class="logo-container">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12,2C8.14,2,5,5.14,5,9c0,3.88,3.14,7,7,7s7-3.12,7-7C19,5.14,15.86,2,12,2z M12,14c-2.76,0-5-2.24-5-5s2.24-5,5-5s5,2.24,5,5S14.76,14,12,14z M12,17c-4.41,0-8,2.69-8,6v1h16v-1C20,19.69,16.41,17,12,17z"/>
+        </svg>
+      </div>
+    </div>
+    <div class="app-name">Skincare</div>
+    <div class="tagline">Your Daily Glow Companion</div>
+    <div class="loader"></div>
+  </div>
+  <script src="flutter.js" defer></script>
+  <script>
+    window.addEventListener('load', function(ev) {
+      _flutter.loader.loadEntrypoint({
+        serviceWorker: {
+          serviceWorkerVersion: null,
+        },
+        onEntrypointLoaded: function(engineInitializer) {
+          engineInitializer.initializeEngine().then(function(appRunner) {
+            appRunner.runApp().then(function() {
+              document.getElementById('loading').style.display = 'none';
+            });
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
